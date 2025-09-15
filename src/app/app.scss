@@ -1,0 +1,21 @@
+// App Component Styles using SCSS
+// This file is for app-specific styles that don't belong in global styles
+
+// Since this is the root app component, most styles should be in global styles.scss
+// But this file is available for any app-specific styling needs
+
+// Example: App-specific variables (if needed)
+$app-header-height: 60px;
+$app-sidebar-width: 250px;
+
+// Example: App-specific mixins (if needed)
+@mixin app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// App root styles (if any app-specific styling is needed)
+:host {
+  display: block;
+}

@@ -9,7 +9,7 @@ import { WeatherService, WeatherResponse } from '../../services/weather.service'
   standalone: true,
   imports: [CommonModule, FormsModule, WeatherPanelComponent],
   templateUrl: './weather.component.html',
-  styleUrls: ['./weather.component.css']
+  styleUrls: ['./weather.component.scss']
 })
 export class WeatherComponent {
   zipCode = signal<string>('');

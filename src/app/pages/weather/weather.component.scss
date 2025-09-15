@@ -1,0 +1,287 @@
+// Weather Page Component Styles using SCSS
+@use 'sass:color';
+
+// Component-specific variables
+$page-padding: 1rem;
+$header-margin-bottom: 1.5rem;
+$search-card-max-width: 28rem;
+$search-card-margin-bottom: 2rem;
+$weather-grid-gap: 1.5rem;
+$empty-state-padding: 3rem;
+
+// Typography
+$title-font-size: 2.5rem;
+$title-font-size-mobile: 2rem;
+$title-font-size-desktop: 3rem;
+$subtitle-font-size: 1.125rem;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+// Border radius
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+
+// Breakpoints
+$breakpoint-mobile: 640px;
+$breakpoint-desktop: 1024px;
+
+// ========================================
+// MAIN STYLES
+// ========================================
+
+.weather-page {
+  padding: $page-padding;
+  background: linear-gradient(to bottom, hsl(var(--background)), hsl(210 30% 95%));
+}
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+// ========================================
+// HEADER STYLES
+// ========================================
+
+.header {
+  text-align: center;
+  margin-bottom: $header-margin-bottom;
+}
+
+.title {
+  font-size: $title-font-size;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  
+  @media (min-width: $breakpoint-desktop) {
+    font-size: $title-font-size-desktop;
+  }
+  
+  @media (max-width: $breakpoint-mobile) {
+    font-size: $title-font-size-mobile;
+  }
+}
+
+.subtitle {
+  color: var(--muted-foreground);
+  font-size: $subtitle-font-size;
+  margin: 0;
+}
+
+// ========================================
+// SEARCH CARD STYLES
+// ========================================
+
+.search-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
+  margin-bottom: $search-card-margin-bottom;
+  max-width: $search-card-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  
+  @media (max-width: $breakpoint-mobile) {
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.search-header {
+  padding: $spacing-lg $spacing-lg $spacing-sm $spacing-lg;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-title {
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.search-content {
+  padding: $spacing-lg;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.input-group {
+  display: flex;
+  gap: $spacing-sm;
+  
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+  }
+}
+
+.zip-input {
+  flex: 1;
+  padding: $spacing-sm;
+  border: 1px solid var(--input);
+  border-radius: $radius-md;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2);
+  }
+  
+  @media (max-width: $breakpoint-mobile) {
+    width: 100%;
+  }
+}
+
+.search-button {
+  padding: $spacing-sm $spacing-md;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  color: white;
+  border: none;
+  border-radius: $radius-md;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: $breakpoint-mobile) {
+    width: 100%;
+  }
+}
+
+.button-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+// ========================================
+// MESSAGE STYLES
+// ========================================
+
+.error-message {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: hsl(var(--destructive) / 0.1);
+  border: 1px solid hsl(var(--destructive) / 0.2);
+  border-radius: $radius-md;
+  color: hsl(var(--destructive));
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.success-message {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: hsl(120 50% 50% / 0.1);
+  border: 1px solid hsl(120 50% 50% / 0.2);
+  border-radius: $radius-md;
+  color: hsl(120 50% 40%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+// ========================================
+// WEATHER GRID STYLES
+// ========================================
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $weather-grid-gap;
+  
+  @media (min-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ========================================
+// EMPTY STATE STYLES
+// ========================================
+
+.empty-state {
+  text-align: center;
+  padding: $empty-state-padding $spacing-md;
+}
+
+.empty-icon {
+  font-size: 5rem;
+  margin-bottom: $spacing-md;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.empty-description {
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+// ========================================
+// RESPONSIVE ADJUSTMENTS
+// ========================================
+
+@media (max-width: $breakpoint-mobile) {
+  .weather-page {
+    padding: $spacing-md;
+  }
+  
+  .search-card {
+    margin-bottom: $spacing-lg;
+  }
+}

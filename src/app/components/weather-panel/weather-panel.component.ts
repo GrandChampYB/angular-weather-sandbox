@@ -8,7 +8,7 @@ import { WeatherData } from '../../services/weather.service';
   standalone: true,
   imports: [CommonModule, WeatherCardComponent],
   templateUrl: './weather-panel.component.html',
-  styleUrls: ['./weather-panel.component.css']
+  styleUrls: ['./weather-panel.component.scss']
 })
 export class WeatherPanelComponent {
   @Input() title: string = '';

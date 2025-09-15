@@ -1,0 +1,197 @@
+// Weather Card Component Styles using SCSS
+@use 'sass:color';
+
+// Component-specific variables
+$weather-icon-size: 2rem;
+$card-padding: 1rem;
+$card-gap: 0.75rem;
+
+.weather-card {
+  // Use the mixin from global styles
+  @extend .weather-card;
+  
+  // Component-specific styles
+  .card-content {
+    padding: $card-padding;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $card-gap;
+    
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $card-gap;
+    }
+  }
+  
+  .weather-info {
+    display: flex;
+    align-items: center;
+    gap: $card-gap;
+  }
+  
+  .weather-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .icon {
+      font-size: $weather-icon-size;
+      line-height: 1;
+      
+      // Different sizes for different weather types
+      &.large {
+        font-size: $weather-icon-size * 1.5;
+      }
+      
+      &.small {
+        font-size: $weather-icon-size * 0.75;
+      }
+    }
+  }
+  
+  .weather-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    
+    .time {
+      font-weight: 500;
+      color: var(--foreground);
+      margin: 0;
+      font-size: 1rem;
+    }
+    
+    .description {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin: 0;
+      
+      // Different colors for different weather types
+      &.clear { color: var(--accent); }
+      &.rainy { color: var(--primary); }
+      &.snowy { color: #93c5fd; }
+      &.stormy { color: #fbbf24; }
+    }
+  }
+  
+  .weather-stats {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    
+    @media (max-width: 640px) {
+      text-align: left;
+      width: 100%;
+    }
+    
+    .temperature {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--foreground);
+      margin: 0;
+      line-height: 1.2;
+      
+      // Temperature-based colors
+      &.hot { color: #ef4444; }
+      &.warm { color: #f59e0b; }
+      &.cool { color: var(--primary); }
+      &.cold { color: #3b82f6; }
+    }
+    
+    .additional-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      
+      @media (max-width: 640px) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      
+      .humidity,
+      .wind,
+      .precipitation {
+        font-size: 0.875rem;
+        color: var(--muted-foreground);
+        margin: 0;
+        
+        // Icon prefixes
+        &::before {
+          margin-right: 0.25rem;
+        }
+      }
+      
+      .humidity::before { content: '💧'; }
+      .wind::before { content: '💨'; }
+      .precipitation::before { content: '🌧️'; }
+      
+      .precipitation {
+        color: var(--primary);
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Weather condition modifiers
+.weather-card {
+  &.clear-sky {
+    border-left: 4px solid var(--accent);
+  }
+  
+  &.partly-cloudy {
+    border-left: 4px solid var(--muted-foreground);
+  }
+  
+  &.rainy {
+    border-left: 4px solid var(--primary);
+  }
+  
+  &.snowy {
+    border-left: 4px solid #93c5fd;
+  }
+  
+  &.stormy {
+    border-left: 4px solid #fbbf24;
+  }
+}
+
+// Animation states
+.weather-card {
+  &.loading {
+    opacity: 0.7;
+    pointer-events: none;
+    
+    .weather-icon .icon {
+      animation: pulse 2s infinite;
+    }
+  }
+  
+  &.error {
+    border-color: var(--destructive);
+    background-color: rgba(239, 68, 68, 0.1);
+  }
+}
+
+// Dark mode specific adjustments
+.dark {
+  .weather-card {
+    .weather-details .description {
+      &.clear { color: var(--accent); }
+      &.rainy { color: var(--primary); }
+      &.snowy { color: #60a5fa; }
+      &.stormy { color: #fbbf24; }
+    }
+    
+    .weather-stats .temperature {
+      &.hot { color: #f87171; }
+      &.warm { color: #fbbf24; }
+      &.cool { color: var(--primary); }
+      &.cold { color: #60a5fa; }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+// Weather Panel Component Styles using SCSS
+@use 'sass:color';
+
+// Component-specific variables
+$panel-header-padding: 1.5rem 1.5rem 0.75rem 1.5rem;
+$panel-content-padding: 1rem 1.5rem 1rem 1.5rem;
+$scroll-area-height: 500px;
+$loading-items-count: 5;
+$skeleton-height: 5rem;
+$empty-state-height: 10rem;
+
+// Spacing
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+
+// Border radius
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+
+// Animation durations
+$spin-duration: 1s;
+$pulse-duration: 2s;
+$shimmer-duration: 1.5s;
+
+// ========================================
+// MAIN PANEL STYLES
+// ========================================
+
+.weather-panel {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: $panel-header-padding;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.panel-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+// ========================================
+// LOADING SPINNER
+// ========================================
+
+.loading-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid hsl(var(--primary));
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin $spin-duration linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ========================================
+// PANEL CONTENT
+// ========================================
+
+.panel-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.scroll-area {
+  height: $scroll-area-height;
+  overflow-y: auto;
+  padding: $panel-content-padding;
+}
+
+.weather-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+// ========================================
+// LOADING STATES
+// ========================================
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.loading-skeleton {
+  background: hsl(var(--muted));
+  border-radius: $radius-lg;
+  height: $skeleton-height;
+  animation: pulse $pulse-duration cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-content {
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer $shimmer-duration infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// ========================================
+// EMPTY STATE
+// ========================================
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $empty-state-height;
+}
+
+.empty-message {
+  color: hsl(var(--muted-foreground));
+  font-size: 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+// ========================================
+// SCROLLBAR STYLING
+// ========================================
+
+.scroll-area {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground));
+  }
+}
+
+// ========================================
+// DARK MODE ADJUSTMENTS
+// ========================================
+
+.dark {
+  .scroll-area {
+    &::-webkit-scrollbar-track {
+      background: hsl(var(--muted));
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: hsl(var(--muted-foreground));
+      
+      &:hover {
+        background: hsl(var(--foreground));
+      }
+    }
+  }
+}

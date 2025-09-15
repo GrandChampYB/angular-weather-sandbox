@@ -1,0 +1,348 @@
+// Weather-inspired design system with SCSS features
+@use 'sass:color';
+
+// ========================================
+// SCSS VARIABLES (much more powerful than CSS custom properties)
+// ========================================
+
+// Color palette
+$sky-blue: #3b82f6;
+$sunrise-orange: #f59e0b;
+$cloud-gray: #e5e7eb;
+$storm-purple: #6b7280;
+
+// Base colors
+$background-light: hsl(210, 30%, 98%);
+$foreground-light: hsl(220, 15%, 25%);
+$card-light: hsl(220, 20%, 97%);
+
+$background-dark: hsl(230, 25%, 8%);
+$foreground-dark: hsl(210, 20%, 85%);
+$card-dark: hsl(230, 20%, 12%);
+
+// Spacing scale
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+// Border radius
+$radius-sm: 0.375rem;
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+// ========================================
+// SCSS MIXINS (reusable style patterns)
+// ========================================
+
+@mixin weather-gradient($type: 'sky') {
+  @if $type == 'sky' {
+    background: linear-gradient(135deg, color.scale($sky-blue, $lightness: 20%), color.scale($sky-blue, $lightness: 40%));
+  } @else if $type == 'sunrise' {
+    background: linear-gradient(135deg, $sunrise-orange, color.scale($sunrise-orange, $lightness: 10%));
+  } @else if $type == 'storm' {
+    background: linear-gradient(135deg, color.scale($storm-purple, $lightness: -20%), color.scale($storm-purple, $lightness: -10%));
+  }
+}
+
+@mixin weather-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: $shadow-xl;
+    transform: translateY(-2px);
+  }
+}
+
+@mixin weather-panel {
+  @include weather-card;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin button-style($variant: 'primary') {
+  padding: $spacing-sm $spacing-md;
+  border: none;
+  border-radius: $radius-md;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  
+  @if $variant == 'primary' {
+    @include weather-gradient('sky');
+    color: white;
+    
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  } @else if $variant == 'secondary' {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    
+    &:hover {
+      background: var(--secondary);
+      opacity: 0.8;
+    }
+  }
+}
+
+@mixin loading-spinner($size: 1rem) {
+  width: $size;
+  height: $size;
+  border: 2px solid var(--primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == 'mobile' {
+    @media (max-width: 640px) {
+      @content;
+    }
+  } @else if $breakpoint == 'tablet' {
+    @media (min-width: 641px) and (max-width: 1024px) {
+      @content;
+    }
+  } @else if $breakpoint == 'desktop' {
+    @media (min-width: 1025px) {
+      @content;
+    }
+  }
+}
+
+// ========================================
+// SCSS FUNCTIONS
+// ========================================
+
+@function weather-shadow($color: $sky-blue, $opacity: 0.2) {
+  @return 0 8px 32px -8px rgba($color, $opacity);
+}
+
+@function spacing($multiplier: 1) {
+  @return $spacing-md * $multiplier;
+}
+
+// ========================================
+// ANIMATIONS
+// ========================================
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// ========================================
+// MAIN STYLES
+// ========================================
+
+:root {
+  // Sky-inspired background gradients
+  --background: #{$background-light};
+  --foreground: #{$foreground-light};
+
+  // Weather card styling
+  --card: #{$card-light};
+  --card-foreground: #{$foreground-light};
+
+  --popover: #{$card-light};
+  --popover-foreground: #{$foreground-light};
+
+  // Primary: Sky blue theme
+  --primary: #{$sky-blue};
+  --primary-foreground: white;
+
+  // Secondary: Cloud gray
+  --secondary: #{$cloud-gray};
+  --secondary-foreground: #{$foreground-light};
+
+  // Muted: Light sky
+  --muted: #{color.scale($background-light, $lightness: 3%)};
+  --muted-foreground: #{color.scale($foreground-light, $lightness: 30%)};
+
+  // Accent: Sunrise orange
+  --accent: #{$sunrise-orange};
+  --accent-foreground: #{$foreground-light};
+
+  --destructive: #ef4444;
+  --destructive-foreground: white;
+
+  --border: #{color.scale($cloud-gray, $lightness: 5%)};
+  --input: #{color.scale($background-light, $lightness: 3%)};
+  --ring: #{$sky-blue};
+
+  --radius: #{$radius-lg};
+
+  // Weather-specific gradients (using SCSS functions)
+  --gradient-sky: #{linear-gradient(135deg, color.scale($sky-blue, $lightness: 20%), color.scale($sky-blue, $lightness: 40%))};
+  --gradient-sunrise: #{linear-gradient(135deg, $sunrise-orange, color.scale($sunrise-orange, $lightness: 10%))};
+  --gradient-storm: #{linear-gradient(135deg, color.scale($storm-purple, $lightness: -20%), color.scale($storm-purple, $lightness: -10%))};
+  
+  // Weather shadows (using SCSS function)
+  --shadow-weather: #{weather-shadow($sky-blue, 0.2)};
+  --shadow-panel: #{$shadow-md};
+}
+
+.dark {
+  // Night sky theme
+  --background: #{$background-dark};
+  --foreground: #{$foreground-dark};
+
+  --card: #{$card-dark};
+  --card-foreground: #{$foreground-dark};
+
+  --popover: #{$card-dark};
+  --popover-foreground: #{$foreground-dark};
+
+  --primary: #{color.scale($sky-blue, $lightness: 10%)};
+  --primary-foreground: #{$background-dark};
+
+  --secondary: #{color.scale($card-dark, $lightness: -3%)};
+  --secondary-foreground: #{$foreground-dark};
+
+  --muted: #{color.scale($background-dark, $lightness: -3%)};
+  --muted-foreground: #{color.scale($foreground-dark, $lightness: 40%)};
+
+  --accent: #{$sunrise-orange};
+  --accent-foreground: #{$background-dark};
+
+  --destructive: #ef4444;
+  --destructive-foreground: white;
+
+  --border: #{color.scale($card-dark, $lightness: -5%)};
+  --input: #{color.scale($background-dark, $lightness: -3%)};
+  --ring: #{color.scale($sky-blue, $lightness: 10%)};
+  
+  // Dark weather gradients
+  --gradient-sky: #{linear-gradient(135deg, color.scale($background-dark, $lightness: -10%), color.scale($background-dark, $lightness: -5%))};
+  --gradient-sunrise: #{linear-gradient(135deg, color.scale($sunrise-orange, $lightness: -20%), color.scale($sunrise-orange, $lightness: -10%))};
+  --gradient-storm: #{linear-gradient(135deg, color.scale($background-dark, $lightness: -15%), color.scale($background-dark, $lightness: -10%))};
+  
+  --shadow-weather: #{weather-shadow(color.scale($sky-blue, $lightness: 10%), 0.3)};
+  --shadow-panel: #{0 4px 16px -4px rgba(0, 0, 0, 0.3)};
+}
+
+// ========================================
+// BASE STYLES
+// ========================================
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  background: linear-gradient(to bottom, var(--background), #{color.scale($background-light, $lightness: 2%)});
+  min-height: 100vh;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ========================================
+// UTILITY CLASSES (using mixins)
+// ========================================
+
+.weather-panel {
+  @include weather-panel;
+}
+
+.weather-card {
+  @include weather-card;
+  margin-bottom: $spacing-sm;
+}
+
+.weather-gradient {
+  @include weather-gradient('sky');
+}
+
+.sunrise-gradient {
+  @include weather-gradient('sunrise');
+}
+
+.storm-gradient {
+  @include weather-gradient('storm');
+}
+
+.btn-primary {
+  @include button-style('primary');
+}
+
+.btn-secondary {
+  @include button-style('secondary');
+}
+
+.loading-spinner {
+  @include loading-spinner;
+}
+
+.loading-spinner-sm {
+  @include loading-spinner(0.75rem);
+}
+
+.loading-spinner-lg {
+  @include loading-spinner(1.5rem);
+}
+
+// ========================================
+// RESPONSIVE UTILITIES
+// ========================================
+
+@include responsive('mobile') {
+  .weather-card {
+    margin-bottom: $spacing-xs;
+  }
+  
+  .weather-panel {
+    margin-bottom: $spacing-md;
+  }
+}
+
+@include responsive('desktop') {
+  .weather-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+  }
+}
