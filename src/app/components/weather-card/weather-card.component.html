@@ -1,0 +1,28 @@
+<div class="weather-card">
+  <div class="card-content">
+    <div class="weather-info">
+      <div class="weather-icon">
+        <span class="icon">{{ getWeatherIcon(data.weatherCode) }}</span>
+      </div>
+      <div class="weather-details">
+        <p class="time">{{ formatTime(data.time) }}</p>
+        <p class="description">{{ getWeatherDescription(data.weatherCode) }}</p>
+      </div>
+    </div>
+    
+    <div class="weather-stats">
+      <p class="temperature">{{ roundTemperature(data.temperature) }}°C</p>
+      <div class="additional-info">
+        @if (data.humidity) {
+          <p class="humidity">Humidity: {{ data.humidity }}%</p>
+        }
+        @if (data.windSpeed) {
+          <p class="wind">Wind: {{ roundWindSpeed(data.windSpeed) }} km/h</p>
+        }
+        @if (data.precipitation && data.precipitation > 0) {
+          <p class="precipitation">Rain: {{ data.precipitation }}mm</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

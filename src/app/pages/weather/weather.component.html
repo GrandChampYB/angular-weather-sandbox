@@ -1,0 +1,89 @@
+<div class="weather-page">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">Weather Forecast</h1>
+      <p class="subtitle">Get detailed weather information for any US zip code</p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-card">
+      <div class="search-header">
+        <h2 class="search-title">Enter Zip Code</h2>
+      </div>
+      <div class="search-content">
+        <form (ngSubmit)="onSubmit($event)" class="search-form">
+          <div class="input-group">
+            <input
+              type="text"
+              placeholder="12345"
+              [value]="zipCode()"
+              (input)="onZipCodeChange($event)"
+              class="zip-input"
+              maxlength="5"
+              pattern="[0-9]{5}"
+            />
+            <button 
+              type="submit" 
+              [disabled]="isLoading"
+              class="search-button"
+            >
+              @if (isLoading) {
+                <div class="button-spinner"></div>
+              } @else {
+                🔍
+              }
+            </button>
+          </div>
+          
+          @if (location) {
+            <div class="location-info">
+              📍 {{ location }}
+            </div>
+          }
+        </form>
+
+        <!-- Messages -->
+        @if (errorMessage()) {
+          <div class="error-message">
+            ⚠️ {{ errorMessage() }}
+          </div>
+        }
+        
+        @if (successMessage()) {
+          <div class="success-message">
+            ✅ {{ successMessage() }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Weather Panels -->
+    @if (hasWeatherData || isLoading) {
+      <div class="weather-grid">
+        <app-weather-panel
+          title="24-Hour Forecast"
+          [data]="weatherData?.hourly || []"
+          type="hourly"
+          [isLoading]="isLoading">
+        </app-weather-panel>
+        
+        <app-weather-panel
+          title="7-Day Forecast"
+          [data]="weatherData?.daily || []"
+          type="daily"
+          [isLoading]="isLoading">
+        </app-weather-panel>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!hasWeatherData && !isLoading) {
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3 class="empty-title">Ready for Weather</h3>
+        <p class="empty-description">Enter a zip code above to get started with your weather forecast</p>
+      </div>
+    }
+  </div>
+</div>
