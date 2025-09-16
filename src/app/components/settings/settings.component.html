@@ -1,0 +1,51 @@
+<div class="settings-container">
+  <div class="settings-header">
+    <h3>API Settings</h3>
+    <p class="settings-description">
+      Choose how to fetch weather data:
+    </p>
+  </div>
+
+  <div class="api-mode-selector">
+    <div class="mode-option" [class.active]="isDirectMode()" (click)="setDirectMode()">
+      <div class="mode-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <div class="mode-content">
+        <h4>Direct API</h4>
+        <p>Calls Open-Meteo API directly from the browser</p>
+      </div>
+      <div class="mode-indicator" [class.active]="isDirectMode()">
+        <div class="indicator-dot"></div>
+      </div>
+    </div>
+
+    <div class="mode-option" [class.active]="isBackendMode()" (click)="setBackendMode()">
+      <div class="mode-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div class="mode-content">
+        <h4>Java Backend</h4>
+        <p>Uses your Java Spring Boot backend service</p>
+      </div>
+      <div class="mode-indicator" [class.active]="isBackendMode()">
+        <div class="indicator-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="current-mode-indicator">
+    <span class="mode-label">Current mode:</span>
+    <span class="mode-value" [class.direct]="isDirectMode()" [class.backend]="isBackendMode()">
+      {{ isDirectMode() ? 'Direct API' : 'Java Backend' }}
+    </span>
+  </div>
+</div>
