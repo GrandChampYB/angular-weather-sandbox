@@ -1,0 +1,29 @@
+<section class="location-header" aria-label="Location and temperature settings">
+  <div class="location-info">
+    <h2 class="location-name" role="status" aria-live="polite">{{ locationName || 'Enter a zip code' }}</h2>
+  </div>
+  
+  <div class="temperature-toggle" role="group" aria-label="Temperature unit">
+    <button 
+      type="button"
+      class="toggle-button"
+      (click)="settingsService.setTemperatureUnit('celsius')"
+      [class.active]="settingsService.isCelsius()"
+      [attr.aria-pressed]="settingsService.isCelsius()"
+      aria-label="Set Celsius temperature unit"
+    >
+      °C
+    </button>
+    <span class="separator" aria-hidden="true">/</span>
+    <button 
+      type="button"
+      class="toggle-button"
+      (click)="settingsService.setTemperatureUnit('fahrenheit')"
+      [class.active]="settingsService.isFahrenheit()"
+      [attr.aria-pressed]="settingsService.isFahrenheit()"
+      aria-label="Set Fahrenheit temperature unit"
+    >
+      °F
+    </button>
+  </div>
+</section>

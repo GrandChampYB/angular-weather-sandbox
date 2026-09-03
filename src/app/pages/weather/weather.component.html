@@ -1,23 +1,26 @@
-<div class="weather-page">
+<main class="weather-page" id="main-content">
   <div class="container">
     <!-- Header -->
-    <div class="header">
+    <header class="header">
       <h1 class="title">Weather Forecast</h1>
       <p class="subtitle">Get detailed weather information for any US zip code</p>
-    </div>
+    </header>
 
     <!-- Settings Component -->
     <app-settings></app-settings>
 
     <!-- Search Form -->
-    <div class="search-card">
+    <section class="search-card" aria-labelledby="zip-search-title">
       <div class="search-header">
-        <h2 class="search-title">Enter Zip Code</h2>
+        <h2 class="search-title" id="zip-search-title">Enter Zip Code</h2>
       </div>
       <div class="search-content">
         <form (ngSubmit)="onSubmit($event)" class="search-form">
+          <p class="location-info" id="zip-code-hint">Enter a 5-digit US zip code.</p>
           <div class="input-group">
             <input
+              id="zip-code-input"
+              name="zipCode"
               type="text"
               placeholder="12345"
               [value]="zipCode()"
@@ -25,14 +28,22 @@
               class="zip-input"
               maxlength="5"
               pattern="[0-9]{5}"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              aria-label="Zip code"
+              aria-required="true"
+              [attr.aria-invalid]="errorMessage() ? 'true' : 'false'"
+              [attr.aria-describedby]="errorMessage() ? 'zip-code-error' : 'zip-code-hint'"
             />
             <button 
               type="submit" 
               [disabled]="isLoading"
               class="search-button"
+              [attr.aria-busy]="isLoading ? 'true' : 'false'"
+              aria-label="Search weather by zip code"
             >
               @if (isLoading) {
-                <div class="button-spinner"></div>
+                <div class="button-spinner" aria-hidden="true"></div>
               } @else {
                 🔍
               }
@@ -40,53 +51,60 @@
           </div>
           
           @if (location) {
-            <div class="location-info">
+            <p class="location-info" role="status" aria-live="polite">
               📍 {{ location }}
-            </div>
+            </p>
           }
         </form>
 
         <!-- Messages -->
         @if (errorMessage()) {
-          <div class="error-message">
+          <div class="error-message" id="zip-code-error" role="alert" aria-live="assertive">
             ⚠️ {{ errorMessage() }}
           </div>
         }
         
         @if (successMessage()) {
-          <div class="success-message">
+          <div class="success-message" role="status" aria-live="polite">
             ✅ {{ successMessage() }}
           </div>
         }
       </div>
-    </div>
+    </section>
+
+    <!-- Location Header with Temperature Toggle (Always Visible for Testing) -->
+    <app-location-header [locationName]="location || 'Test Location'"></app-location-header>
 
     <!-- Weather Panels -->
     @if (hasWeatherData || isLoading) {
-      <div class="weather-grid">
-        <app-weather-panel
-          title="24-Hour Forecast"
-          [data]="weatherData?.hourly || []"
-          type="hourly"
-          [isLoading]="isLoading">
-        </app-weather-panel>
+      <section class="weather-section" [attr.aria-busy]="isLoading ? 'true' : 'false'" aria-live="polite" aria-label="Weather forecast results">
         
-        <app-weather-panel
-          title="7-Day Forecast"
-          [data]="weatherData?.daily || []"
-          type="daily"
-          [isLoading]="isLoading">
-        </app-weather-panel>
-      </div>
+        <!-- Weather Grid -->
+        <div class="weather-grid">
+          <app-weather-panel
+            title="24-Hour Forecast"
+            [data]="weatherData?.hourly || []"
+            type="hourly"
+            [isLoading]="isLoading">
+          </app-weather-panel>
+          
+          <app-weather-panel
+            title="7-Day Forecast"
+            [data]="weatherData?.daily || []"
+            type="daily"
+            [isLoading]="isLoading">
+          </app-weather-panel>
+        </div>
+      </section>
     }
 
     <!-- Empty State -->
     @if (!hasWeatherData && !isLoading) {
-      <div class="empty-state">
-        <div class="empty-icon">🔍</div>
+      <section class="empty-state" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">🔍</div>
         <h3 class="empty-title">Ready for Weather</h3>
         <p class="empty-description">Enter a zip code above to get started with your weather forecast</p>
-      </div>
+      </section>
     }
   </div>
-</div>
+</main>

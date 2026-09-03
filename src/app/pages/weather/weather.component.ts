@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WeatherPanelComponent } from '../../components/weather-panel/weather-panel.component';
 import { SettingsComponent } from '../../components/settings/settings.component';
+import { LocationHeaderComponent } from '../../components/location-header/location-header.component';
 import { WeatherService, WeatherResponse } from '../../services/weather.service';
 
 @Component({
   selector: 'app-weather',
   standalone: true,
-  imports: [CommonModule, FormsModule, WeatherPanelComponent, SettingsComponent],
+  imports: [CommonModule, FormsModule, WeatherPanelComponent, SettingsComponent, LocationHeaderComponent],
   templateUrl: './weather.component.html',
   styleUrls: ['./weather.component.scss']
 })

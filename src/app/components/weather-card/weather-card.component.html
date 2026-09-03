@@ -1,17 +1,20 @@
-<div class="weather-card">
+<article
+  class="weather-card"
+  [attr.aria-label]="formatTime(data.time) + ', ' + getWeatherDescription(data.weatherCode) + ', ' + roundTemperature(data.temperature) + getTemperatureSymbol()"
+>
   <div class="card-content">
     <div class="weather-info">
       <div class="weather-icon">
-        <span class="icon">{{ getWeatherIcon(data.weatherCode) }}</span>
+        <span class="icon" aria-hidden="true">{{ getWeatherIcon(data.weatherCode) }}</span>
       </div>
       <div class="weather-details">
-        <p class="time">{{ formatTime(data.time) }}</p>
+        <time class="time">{{ formatTime(data.time) }}</time>
         <p class="description">{{ getWeatherDescription(data.weatherCode) }}</p>
       </div>
     </div>
     
     <div class="weather-stats">
-      <p class="temperature">{{ roundTemperature(data.temperature) }}°C</p>
+      <p class="temperature">{{ roundTemperature(data.temperature) }}{{ getTemperatureSymbol() }}</p>
       <div class="additional-info">
         @if (data.humidity) {
           <p class="humidity">Humidity: {{ data.humidity }}%</p>
@@ -25,4 +28,4 @@
       </div>
     </div>
   </div>
-</div>
+</article>

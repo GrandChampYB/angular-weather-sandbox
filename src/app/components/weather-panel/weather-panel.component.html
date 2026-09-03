@@ -1,9 +1,9 @@
-<div class="weather-panel">
+<section class="weather-panel" [attr.aria-busy]="isLoading ? 'true' : 'false'" [attr.aria-label]="title + ' weather panel'">
   <div class="panel-header">
     <h3 class="panel-title">
       {{ title }}
       @if (isLoading) {
-        <div class="loading-spinner"></div>
+        <div class="loading-spinner" aria-hidden="true"></div>
       }
     </h3>
   </div>
@@ -11,27 +11,28 @@
   <div class="panel-content">
     <div class="scroll-area">
       @if (isLoading) {
-        <div class="loading-container">
+        <div class="loading-container" role="status" aria-live="polite">
           @for (item of loadingItems; track item) {
-            <div class="loading-skeleton">
+            <div class="loading-skeleton" aria-hidden="true">
               <div class="skeleton-content"></div>
             </div>
           }
         </div>
       } @else if (data.length > 0) {
-        <div class="weather-list">
+        <div class="weather-list" role="list">
           @for (item of data; track $index) {
             <app-weather-card 
+              role="listitem"
               [data]="item" 
               [type]="type">
             </app-weather-card>
           }
         </div>
       } @else {
-        <div class="empty-state">
+        <div class="empty-state" role="status" aria-live="polite">
           <p class="empty-message">No weather data available</p>
         </div>
       }
     </div>
   </div>
-</div>
+</section>

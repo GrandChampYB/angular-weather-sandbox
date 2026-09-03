@@ -1,7 +1,7 @@
 // SCSS Mixins - Weather Theme
 // Reusable style patterns
-
-@import 'variables';
+@use 'sass:color';
+@use 'variables' as *;
 
 // ========================================
 // RESPONSIVE MIXINS
@@ -47,13 +47,13 @@
 
 @mixin weather-gradient($type: 'sky') {
   @if $type == 'sky' {
-    background: linear-gradient(135deg, lighten($sky-blue, 20%), lighten($sky-blue, 40%));
+    background: linear-gradient(135deg, color.scale($sky-blue, $lightness: 20%), color.scale($sky-blue, $lightness: 40%));
   } @else if $type == 'sunrise' {
-    background: linear-gradient(135deg, $sunrise-orange, lighten($sunrise-orange, 10%));
+    background: linear-gradient(135deg, $sunrise-orange, color.scale($sunrise-orange, $lightness: 10%));
   } @else if $type == 'storm' {
-    background: linear-gradient(135deg, darken($storm-purple, 20%), darken($storm-purple, 10%));
+    background: linear-gradient(135deg, color.scale($storm-purple, $lightness: -20%), color.scale($storm-purple, $lightness: -10%));
   } @else if $type == 'clear' {
-    background: linear-gradient(135deg, $clear-sky, lighten($clear-sky, 10%));
+    background: linear-gradient(135deg, $clear-sky, color.scale($clear-sky, $lightness: 10%));
   }
 }
 

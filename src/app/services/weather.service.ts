@@ -129,7 +129,7 @@ export class WeatherService {
       .slice(0, 24)
       .map((time: string, index: number) => ({
         time,
-        temperature: data.hourly.temperature_2m[index],
+        temperature: this.settingsService.convertTemperature(data.hourly.temperature_2m[index]),
         weatherCode: data.hourly.weather_code[index],
         humidity: data.hourly.relative_humidity_2m[index],
         windSpeed: data.hourly.wind_speed_10m[index],
@@ -139,7 +139,7 @@ export class WeatherService {
     // Process daily data (next 7 days)
     const dailyData: WeatherData[] = data.daily.time.map((time: string, index: number) => ({
       time,
-      temperature: (data.daily.temperature_2m_max[index] + data.daily.temperature_2m_min[index]) / 2,
+      temperature: this.settingsService.convertTemperature((data.daily.temperature_2m_max[index] + data.daily.temperature_2m_min[index]) / 2),
       weatherCode: data.daily.weather_code[index],
       windSpeed: data.daily.wind_speed_10m_max[index],
       precipitation: data.daily.precipitation_sum[index]
@@ -238,7 +238,7 @@ export class WeatherService {
         .slice(0, 24)
         .map((time: string, index: number) => ({
           time,
-          temperature: data.hourly.temperature_2m[index],
+          temperature: this.settingsService.convertTemperature(data.hourly.temperature_2m[index]),
           weatherCode: data.hourly.weather_code[index],
           humidity: data.hourly.relative_humidity_2m[index],
           windSpeed: data.hourly.wind_speed_10m[index],
@@ -248,7 +248,7 @@ export class WeatherService {
       // Process daily data (next 7 days) - Backend returns raw Open-Meteo format
       const dailyData: WeatherData[] = data.daily.time.map((time: string, index: number) => ({
         time,
-        temperature: (data.daily.temperature_2m_max[index] + data.daily.temperature_2m_min[index]) / 2,
+        temperature: this.settingsService.convertTemperature((data.daily.temperature_2m_max[index] + data.daily.temperature_2m_min[index]) / 2),
         weatherCode: data.daily.weather_code[index],
         windSpeed: 0, // Daily doesn't include wind speed in Open-Meteo
         precipitation: data.daily.precipitation_sum[index]

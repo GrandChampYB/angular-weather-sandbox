@@ -1,15 +1,18 @@
 import { Injectable, signal } from '@angular/core';
 
 export type ApiMode = 'direct' | 'backend';
+export type TemperatureUnit = 'celsius' | 'fahrenheit';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SettingsService {
-  private readonly STORAGE_KEY = 'weather-app-api-mode';
+  private readonly API_MODE_KEY = 'weather-app-api-mode';
+  private readonly TEMP_UNIT_KEY = 'weather-app-temp-unit';
   
-  // Signal for reactive state management
+  // Signals for reactive state management
   apiMode = signal<ApiMode>('direct');
+  temperatureUnit = signal<TemperatureUnit>('celsius');
 
   constructor() {
     this.loadSettings();
@@ -19,21 +22,31 @@ export class SettingsService {
    * Load settings from localStorage
    */
   private loadSettings(): void {
-    const savedMode = localStorage.getItem(this.STORAGE_KEY) as ApiMode;
+    // Load API mode
+    const savedMode = localStorage.getItem(this.API_MODE_KEY) as ApiMode;
     if (savedMode && (savedMode === 'direct' || savedMode === 'backend')) {
       this.apiMode.set(savedMode);
     } else {
-      // Default to direct mode
       this.apiMode.set('direct');
-      this.saveSettings();
     }
+
+    // Load temperature unit
+    const savedUnit = localStorage.getItem(this.TEMP_UNIT_KEY) as TemperatureUnit;
+    if (savedUnit && (savedUnit === 'celsius' || savedUnit === 'fahrenheit')) {
+      this.temperatureUnit.set(savedUnit);
+    } else {
+      this.temperatureUnit.set('celsius');
+    }
+
+    this.saveSettings();
   }
 
   /**
    * Save settings to localStorage
    */
   private saveSettings(): void {
-    localStorage.setItem(this.STORAGE_KEY, this.apiMode());
+    localStorage.setItem(this.API_MODE_KEY, this.apiMode());
+    localStorage.setItem(this.TEMP_UNIT_KEY, this.temperatureUnit());
   }
 
   /**
@@ -54,6 +67,23 @@ export class SettingsService {
   }
 
   /**
+   * Toggle temperature unit between Celsius and Fahrenheit
+   */
+  toggleTemperatureUnit(): void {
+    const newUnit = this.temperatureUnit() === 'celsius' ? 'fahrenheit' : 'celsius';
+    this.temperatureUnit.set(newUnit);
+    this.saveSettings();
+  }
+
+  /**
+   * Set temperature unit explicitly
+   */
+  setTemperatureUnit(unit: TemperatureUnit): void {
+    this.temperatureUnit.set(unit);
+    this.saveSettings();
+  }
+
+  /**
    * Check if currently using direct API mode
    */
   isDirectMode(): boolean {
@@ -65,5 +95,36 @@ export class SettingsService {
    */
   isBackendMode(): boolean {
     return this.apiMode() === 'backend';
+  }
+
+  /**
+   * Check if currently using Celsius
+   */
+  isCelsius(): boolean {
+    return this.temperatureUnit() === 'celsius';
+  }
+
+  /**
+   * Check if currently using Fahrenheit
+   */
+  isFahrenheit(): boolean {
+    return this.temperatureUnit() === 'fahrenheit';
+  }
+
+  /**
+   * Convert temperature from Celsius to the current unit
+   */
+  convertTemperature(celsius: number): number {
+    if (this.isFahrenheit()) {
+      return Math.round((celsius * 9/5) + 32);
+    }
+    return Math.round(celsius);
+  }
+
+  /**
+   * Get the temperature unit symbol
+   */
+  getTemperatureSymbol(): string {
+    return this.isFahrenheit() ? '°F' : '°C';
   }
 }

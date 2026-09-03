@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { WeatherData } from '../../services/weather.service';
 import { CommonModule } from '@angular/common';
+import { SettingsService } from '../../services/settings.service';
 
 @Component({
   selector: 'app-weather-card',
@@ -12,6 +13,8 @@ import { CommonModule } from '@angular/common';
 export class WeatherCardComponent {
   @Input() data!: WeatherData;
   @Input() type: 'hourly' | 'daily' = 'hourly';
+
+  private settingsService = inject(SettingsService);
 
   /**
    * Get weather icon based on WMO weather code
@@ -67,5 +70,12 @@ export class WeatherCardComponent {
    */
   roundWindSpeed(speed: number): number {
     return Math.round(speed);
+  }
+
+  /**
+   * Get the temperature unit symbol
+   */
+  getTemperatureSymbol(): string {
+    return this.settingsService.getTemperatureSymbol();
   }
 }
